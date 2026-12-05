@@ -1,0 +1,20 @@
+[package]
+name = "pcktool-gui"
+version = "0.1.0"
+description = "Native PCK0 Workbench desktop application"
+authors = ["pck0_packer contributors"]
+edition = "2024"
+license = "MPL-2.0"
+
+[[bin]]
+name = "pcktool-gui"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2.6.3", features = [] }
+
+[dependencies]
+pck0_packer = { path = "../../..", default-features = false }
+serde = { version = "1.0", features = ["derive"] }
+tauri = { version = "2.11.5", features = [] }
+tauri-plugin-dialog = "2.7.2"

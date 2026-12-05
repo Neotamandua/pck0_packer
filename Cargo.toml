@@ -1,0 +1,35 @@
+[package]
+name = "pck0_packer"
+version = "0.1.0"
+edition = "2024"
+description = "Cross-platform PCK0 package inspection, extraction, packing, and verification"
+license = "MPL-2.0"
+
+[workspace]
+members = ["apps/gui/src-tauri"]
+default-members = ["."]
+resolver = "2"
+
+[features]
+default = ["cli"]
+cli = ["dep:clap"]
+
+[lib]
+name = "pck0_packer"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pcktool"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[dependencies]
+clap = { version = "4.5", optional = true, default-features = false, features = ["derive", "std", "help", "usage", "error-context", "suggestions"] }
+encoding_rs = "0.8"
+flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tempfile = "3.20"
+thiserror = "2.0"
+time = { version = "0.3", features = ["std"] }
+walkdir = "2.5"

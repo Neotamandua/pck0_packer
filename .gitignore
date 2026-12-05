@@ -1,0 +1,67 @@
+# Rust and coverage output
+/target/
+**/*.rs.bk
+*.profraw
+*.profdata
+coverage/
+lcov.info
+*.lcov
+test-results/
+playwright-report/
+
+# React and Tauri generated output
+node_modules/
+/apps/gui/dist/
+/apps/gui/src-tauri/gen/schemas/
+*.tsbuildinfo
+.pnpm-store/
+.eslintcache
+
+# Local analysis, extracted files, and private fixtures
+/work/
+/tests/fixtures/local/
+/tests/fixtures/private/
+/docs/RESEARCH.md
+/docs/COMPATIBILITY.md
+*.package
+!/tests/fixtures/synthetic.package
+*.patch
+*.lys
+
+# Local environment and signing credentials
+.env
+.env.*
+!.env.example
+*.key
+*.p12
+*.pfx
+*.mobileprovision
+/.cargo/credentials
+/.cargo/credentials.toml
+
+# Logs and crash dumps
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.dmp
+*.stackdump
+*.tmp
+*.temp
+*.bak
+
+# Editors and operating systems
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+*.iml
+*.swp
+*.swo
+*.orig
+*.rej
+*~
+._*
